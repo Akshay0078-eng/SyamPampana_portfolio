@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Syam Pampana | Civil Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --steel: #1a2332;
+    --concrete: #2d3748;
+    --copper: #b5651d;
+    --gold: #d4a853;
+    --cream: #f5f0e8;
+    --rust: #c0392b;
+    --sky: #87CEEB;
+    --glass: rgba(135, 206, 235, 0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--steel);
+    color: var(--cream);
+    overflow-x: hidden;
+  }
+
+  /* ========== BUILDING HERO ========== */
+  .hero {
+    position: relative;
+    height: 100vh;
+    min-height: 700px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: linear-gradient(180deg, #0a1628 0%, #1a2e4a 40%, #2d4a6b 70%, #3d6b8a 100%);
+  }
+
+  /* Sky */
+  .sky-layer {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, #050d1a 0%, #0d2035 25%, #1a3a5c 50%, #2d5a7a 70%, #4a7a9b 85%, #6a9ab0 100%);
+  }
+
+  /* Stars */
+  .stars {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 60%;
+    overflow: hidden;
+  }
+  .star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 3s infinite alternate;
+  }
+
+  @keyframes twinkle {
+    0% { opacity: 0.3; transform: scale(1); }
+    100% { opacity: 1; transform: scale(1.3); }
+  }
+
+  /* Moon */
+  .moon {
+    position: absolute;
+    top: 8%;
+    right: 12%;
+    width: 60px;
+    height: 60px;
+    background: radial-gradient(circle at 35% 35%, #fffde7, #f9d71c);
+    border-radius: 50%;
+    box-shadow: 0 0 30px rgba(249, 215, 28, 0.4), 0 0 60px rgba(249, 215, 28, 0.2);
+    animation: moonGlow 4s ease-in-out infinite alternate;
+  }
+  @keyframes moonGlow {
+    from { box-shadow: 0 0 30px rgba(249,215,28,0.4), 0 0 60px rgba(249,215,28,0.2); }
+    to { box-shadow: 0 0 50px rgba(249,215,28,0.6), 0 0 100px rgba(249,215,28,0.3); }
+  }
+
+  /* Clouds */
+  .cloud {
+    position: absolute;
+    background: rgba(200, 220, 240, 0.12);
+    border-radius: 50px;
+    animation: drift linear infinite;
+  }
+  @keyframes drift {
+    from { transform: translateX(-200px); }
+    to { transform: translateX(calc(100vw + 200px)); }
+  }
+
+  /* Building Scene Container */
+  .building-scene {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 75%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  /* SVG Buildings */
+  .buildings-svg {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Ground */
+  .ground {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    background: linear-gradient(180deg, #1a1a2e 0%, #0d0d1a 100%);
+    z-index: 10;
+  }
+  .road {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    width: 100%;
+    height: 20px;
+    background: #111;
+  }
+  .road-line {
+    position: absolute;
+    top: 8px;
+    height: 4px;
+    background: #FFD700;
+    animation: roadMove 2s linear infinite;
+  }
+  @keyframes roadMove {
+    from { left: -100px; }
+    to { left: 100%; }
+  }
+
+  /* Crane */
+  .crane-wrap {
+    position: absolute;
+    bottom: 60px;
+    right: 8%;
+    z-index: 8;
+    animation: craneWay 0.1s ease-in-out;
+  }
+
+  /* Hero Content */
+  .hero-content {
+    position: relative;
+    z-index: 20;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+    width: 100%;
+    padding-top: 80px;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(212, 168, 83, 0.2);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+    animation: fadeInUp 0.8s ease forwards;
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 900;
+    line-height: 0.95;
+    color: var(--cream);
+    animation: fadeInUp 0.8s 0.2s ease both;
+    text-shadow: 0 4px 30px rgba(0,0,0,0.5);
+  }
+
+  .hero-name span {
+    color: var(--gold);
+    display: block;
+  }
+
+  .hero-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(245, 240, 232, 0.7);
+    margin-top: 16px;
+    animation: fadeInUp 0.8s 0.4s ease both;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 50px;
+    animation: fadeInUp 0.8s 0.6s ease both;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    text-align: left;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.5);
+    margin-top: 4px;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    margin-top: 40px;
+    animation: fadeInUp 0.8s 0.8s ease both;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--steel);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 14px 32px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    transition: all 0.3s ease;
+  }
+  .btn-primary:hover {
+    background: var(--cream);
+    transform: translateY(-2px);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--cream);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 13px 32px;
+    border: 1px solid rgba(245,240,232,0.4);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+  }
+  .btn-outline:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  /* Scroll indicator */
+  .scroll-hint {
+    position: absolute;
+    bottom: 90px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    animation: fadeInUp 1s 1.2s ease both;
+  }
+  .scroll-hint span {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.4);
+  }
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(180deg, var(--gold), transparent);
+    animation: scrollPulse 1.5s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.2); }
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ========== NAV ========== */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.4s ease;
+  }
+  nav.scrolled {
+    background: rgba(10, 18, 30, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 14px 40px;
+    border-bottom: 1px solid rgba(212, 168, 83, 0.2);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--gold);
+    text-decoration: none;
+  }
+  .nav-logo span {
+    color: var(--cream);
+    font-weight: 400;
+    font-size: 0.9rem;
+    margin-left: 8px;
+    font-family: 'Barlow', sans-serif;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: rgba(245,240,232,0.7);
+    text-decoration: none;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    z-index: 200;
+  }
+  .hamburger span {
+    display: block;
+    width: 26px;
+    height: 2px;
+    background: var(--cream);
+    transition: all 0.3s;
+  }
+
+  /* ========== SECTIONS ========== */
+  section {
+    padding: 100px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 700;
+    color: var(--cream);
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  .section-title em {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .section-divider {
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    margin-bottom: 48px;
+  }
+
+  /* ========== ABOUT ========== */
+  .about-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .about-img-wrap {
+    position: relative;
+  }
+
+  .about-img-frame {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: linear-gradient(135deg, #1a2e4a 0%, #2d4a6b 100%);
+    border: 1px solid rgba(212,168,83,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 6rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-img-frame::before {
+    content: '';
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(212,168,83,0.15);
+  }
+
+  .about-corner {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-color: var(--gold);
+    border-style: solid;
+    border-width: 0;
+  }
+  .about-corner.tl { top: -1px; left: -1px; border-top-width: 2px; border-left-width: 2px; }
+  .about-corner.tr { top: -1px; right: -1px; border-top-width: 2px; border-right-width: 2px; }
+  .about-corner.bl { bottom: -1px; left: -1px; border-bottom-width: 2px; border-left-width: 2px; }
+  .about-corner.br { bottom: -1px; right: -1px; border-bottom-width: 2px; border-right-width: 2px; }
+
+  .about-card {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    background: var(--gold);
+    color: var(--steel);
+    padding: 20px 24px;
+    font-family: 'Barlow Condensed', sans-serif;
+  }
+  .about-card-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    line-height: 1;
+  }
+  .about-card-text {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .about-text p {
+    color: rgba(245,240,232,0.7);
+    font-size: 1.05rem;
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+
+  .about-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 32px;
+  }
+
+  .info-item {
+    border-left: 2px solid rgba(212,168,83,0.3);
+    padding-left: 16px;
+  }
+  .info-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  .info-value {
+    font-size: 0.9rem;
+    color: var(--cream);
+    font-weight: 500;
+  }
+
+  /* ========== SKILLS ========== */
+  .skills-bg {
+    background: linear-gradient(180deg, var(--steel) 0%, #111927 100%);
+    padding: 100px 0;
+    margin: 0 -40px;
+  }
+  .skills-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+    margin-top: 48px;
+  }
+
+  .skill-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(212,168,83,0.15);
+    padding: 32px 24px;
+    transition: all 0.4s ease;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 0; height: 2px;
+    background: var(--gold);
+    transition: width 0.4s ease;
+  }
+  .skill-card:hover::before { width: 100%; }
+  .skill-card:hover {
+    border-color: rgba(212,168,83,0.4);
+    transform: translateY(-4px);
+    background: rgba(212,168,83,0.05);
+  }
+
+  .skill-icon {
+    font-size: 2rem;
+    margin-bottom: 16px;
+  }
+
+  .skill-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--cream);
+    margin-bottom: 12px;
+  }
+
+  .skill-bar-wrap {
+    height: 3px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .skill-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--copper));
+    border-radius: 2px;
+    width: 0;
+    transition: width 1.5s ease;
+  }
+
+  .skill-pct {
+    font-size: 0.75rem;
+    color: var(--gold);
+    margin-top: 6px;
+    text-align: right;
+  }
+
+  /* ========== PROJECTS ========== */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 28px;
+    margin-top: 48px;
+  }
+
+  .project-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(212,168,83,0.15);
+    overflow: hidden;
+    transition: all 0.4s ease;
+    cursor: default;
+  }
+
+  .project-card:hover {
+    border-color: rgba(212,168,83,0.5);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+
+  .project-img {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-tag {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: var(--gold);
+    color: var(--steel);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+  }
+
+  .project-body {
+    padding: 28px;
+  }
+
+  .project-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 10px;
+  }
+
+  .project-desc {
+    font-size: 0.9rem;
+    color: rgba(245,240,232,0.6);
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  .project-meta {
+    display: flex;
+    gap: 20px;
+    font-size: 0.75rem;
+    color: var(--gold);
+    font-family: 'Barlow Condensed', sans-serif;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-top: 1px solid rgba(212,168,83,0.15);
+    padding-top: 16px;
+  }
+
+  /* ========== EXPERIENCE TIMELINE ========== */
+  .timeline {
+    position: relative;
+    margin-top: 48px;
+    padding-left: 40px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, var(--gold), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 48px;
+    opacity: 1;
+    transform: translateX(0);
+    transition: all 0.6s ease;
+  }
+
+  .timeline-item.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -44px;
+    top: 6px;
+    width: 10px;
+    height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(212,168,83,0.2);
+  }
+
+  .timeline-date {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  .timeline-role {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 4px;
+  }
+
+  .timeline-company {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    color: rgba(245,240,232,0.5);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .timeline-desc {
+    font-size: 0.95rem;
+    color: rgba(245,240,232,0.85);
+    line-height: 1.8;
+  }
+
+  /* ========== CONTACT ========== */
+  .contact-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .contact-info p {
+    color: rgba(245,240,232,0.65);
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 40px;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: rgba(245,240,232,0.7);
+    text-decoration: none;
+    font-size: 0.9rem;
+    padding: 16px 20px;
+    border: 1px solid rgba(212,168,83,0.15);
+    transition: all 0.3s ease;
+  }
+
+  .contact-link:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    transform: translateX(8px);
+  }
+
+  .contact-link-icon {
+    font-size: 1.2rem;
+    width: 36px;
+    text-align: center;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(212,168,83,0.2);
+    color: var(--cream);
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.9rem;
+    padding: 14px 18px;
+    outline: none;
+    transition: border-color 0.3s;
+    resize: vertical;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus {
+    border-color: var(--gold);
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder {
+    color: rgba(245,240,232,0.3);
+    font-family: 'Barlow', sans-serif;
+  }
+
+  /* ========== FOOTER ========== */
+  footer {
+    background: #070d17;
+    border-top: 1px solid rgba(212,168,83,0.15);
+    padding: 40px;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  footer p {
+    font-size: 0.8rem;
+    color: rgba(245,240,232,0.3);
+    letter-spacing: 0.05em;
+  }
+
+  /* ========== CONSTRUCTION TAPE DIVIDER ========== */
+  .tape-divider {
+    width: 100%;
+    height: 28px;
+    background: repeating-linear-gradient(
+      -45deg,
+      #d4a853 0px,
+      #d4a853 20px,
+      #1a2332 20px,
+      #1a2332 40px
+    );
+    opacity: 0.6;
+    margin: 0;
+  }
+
+  /* ========== MOBILE MENU ========== */
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(10,18,30,0.98);
+    z-index: 150;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    color: var(--cream);
+    text-decoration: none;
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    transition: color 0.3s;
+  }
+  .mobile-menu a:hover { color: var(--gold); }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 900px) {
+    .about-wrap, .contact-wrap { grid-template-columns: 1fr; gap: 40px; }
+    .about-img-wrap { max-width: 300px; margin: 0 auto; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    section { padding: 70px 24px; }
+    nav { padding: 16px 24px; }
+    .hero-content { padding: 0 24px; padding-top: 80px; }
+    .hero-stats { gap: 24px; }
+  }
+
+  @media (max-width: 600px) {
+    .projects-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .about-info-grid { grid-template-columns: 1fr; }
+    .hero-cta { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">SP<span>Civil Engineer</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#skills" onclick="closeMobile()">Skills</a>
+  <a href="#projects" onclick="closeMobile()">Projects</a>
+  <a href="#experience" onclick="closeMobile()">Experience</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home" style="max-width:none; padding:0; margin:0; width:100%;">
+  <div class="sky-layer"></div>
+
+  <!-- Stars -->
+  <div class="stars" id="stars"></div>
+
+  <!-- Moon -->
+  <div class="moon"></div>
+
+  <!-- Clouds -->
+  <div class="cloud" style="width:120px;height:30px;top:20%;animation-duration:40s;animation-delay:-10s;"></div>
+  <div class="cloud" style="width:80px;height:20px;top:28%;animation-duration:55s;animation-delay:-25s;"></div>
+  <div class="cloud" style="width:160px;height:35px;top:15%;animation-duration:70s;animation-delay:-5s;"></div>
+
+  <!-- Building Scene (SVG) -->
+  <div class="building-scene">
+    <svg class="buildings-svg" viewBox="0 0 1400 520" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">
+      <!-- Far BG buildings (low opacity) -->
+      <!-- Far left small -->
+      <rect x="20" y="280" width="80" height="240" fill="#0d1829" opacity="0.7"/>
+      <rect x="30" y="300" width="12" height="18" fill="rgba(255,220,100,0.3)"/>
+      <rect x="50" y="300" width="12" height="18" fill="rgba(255,220,100,0.15)"/>
+      <rect x="30" y="330" width="12" height="18" fill="rgba(255,220,100,0.2)"/>
+      <rect x="50" y="330" width="12" height="18" fill="rgba(255,220,100,0.35)"/>
+      <rect x="30" y="360" width="12" height="18" fill="rgba(255,220,100,0.1)"/>
+
+      <!-- Far left tower -->
+      <rect x="120" y="180" width="60" height="340" fill="#0f1e35" opacity="0.8"/>
+      <rect x="128" y="200" width="10" height="15" fill="rgba(255,220,100,0.3)"/>
+      <rect x="145" y="200" width="10" height="15" fill="rgba(255,220,100,0.4)"/>
+      <rect x="162" y="200" width="10" height="15" fill="rgba(255,220,100,0.2)"/>
+      <rect x="128" y="225" width="10" height="15" fill="rgba(255,220,100,0.15)"/>
+      <rect x="145" y="225" width="10" height="15" fill="rgba(255,220,100,0.35)"/>
+      <rect x="162" y="225" width="10" height="15" fill="rgba(255,220,100,0.25)"/>
+      <rect x="128" y="250" width="10" height="15" fill="rgba(255,220,100,0.4)"/>
+      <rect x="145" y="250" width="10" height="15" fill="rgba(255,220,100,0.1)"/>
+      <rect x="162" y="250" width="10" height="15" fill="rgba(255,220,100,0.3)"/>
+      <rect x="128" y="275" width="10" height="15" fill="rgba(255,220,100,0.2)"/>
+      <rect x="145" y="275" width="10" height="15" fill="rgba(255,220,100,0.45)"/>
+      <rect x="162" y="275" width="10" height="15" fill="rgba(255,220,100,0.15)"/>
+      <!-- Antenna -->
+      <line x1="150" y1="180" x2="150" y2="140" stroke="#1a3a5c" stroke-width="2"/>
+      <circle cx="150" cy="138" r="3" fill="#ff4444" opacity="0.8">
+        <animate attributeName="opacity" values="0.8;0.2;0.8" dur="2s" repeatCount="indefinite"/>
+      </circle>
+
+      <!-- MAIN CENTER APARTMENT - Under Construction! -->
+      <!-- Building Base -->
+      <rect x="400" y="60" width="260" height="460" fill="#152035"/>
+      <!-- Building facade panels -->
+      <rect x="400" y="60" width="260" height="460" fill="url(#buildingPattern)"/>
+
+      <!-- Floors grid -->
+      <defs>
+        <pattern id="buildingPattern" x="0" y="0" width="40" height="35" patternUnits="userSpaceOnUse">
+          <rect width="40" height="35" fill="#152035"/>
+          <rect x="5" y="5" width="14" height="20" fill="rgba(135,206,235,0.12)" rx="1"/>
+          <rect x="22" y="5" width="14" height="20" fill="rgba(135,206,235,0.08)" rx="1"/>
+          <line x1="0" y1="35" x2="40" y2="35" stroke="#0a1628" stroke-width="1"/>
+        </pattern>
+      </defs>
+
+      <!-- Windows with lights -->
+      <!-- Row 1 (top/construction) -->
+      <rect x="415" y="80" width="22" height="28" fill="rgba(255,200,50,0.05)" rx="1"/>
+      <rect x="445" y="80" width="22" height="28" fill="rgba(255,200,50,0.05)" rx="1"/>
+      <rect x="475" y="80" width="22" height="28" fill="rgba(255,200,50,0.05)" rx="1"/>
+      <rect x="505" y="80" width="22" height="28" fill="rgba(255,200,50,0.05)" rx="1"/>
+      <rect x="535" y="80" width="22" height="28" fill="rgba(255,200,50,0.05)" rx="1"/>
+      <rect x="565" y="80" width="22" height="28" fill="rgba(255,200,50,0.05)" rx="1"/>
+      <rect x="617" y="80" width="22" height="28" fill="rgba(255,200,50,0.05)" rx="1"/>
+
+      <!-- Row 2 -->
+      <rect x="415" y="120" width="22" height="28" fill="rgba(255,220,80,0.35)" rx="1"/>
+      <rect x="445" y="120" width="22" height="28" fill="rgba(135,206,235,0.15)" rx="1"/>
+      <rect x="475" y="120" width="22" height="28" fill="rgba(255,220,80,0.4)" rx="1"/>
+      <rect x="505" y="120" width="22" height="28" fill="rgba(255,220,80,0.25)" rx="1"/>
+      <rect x="535" y="120" width="22" height="28" fill="rgba(135,206,235,0.1)" rx="1"/>
+      <rect x="565" y="120" width="22" height="28" fill="rgba(255,220,80,0.45)" rx="1"/>
+      <rect x="617" y="120" width="22" height="28" fill="rgba(255,220,80,0.3)" rx="1"/>
+
+      <!-- Row 3 -->
+      <rect x="415" y="160" width="22" height="28" fill="rgba(135,206,235,0.2)" rx="1"/>
+      <rect x="445" y="160" width="22" height="28" fill="rgba(255,220,80,0.4)" rx="1"/>
+      <rect x="475" y="160" width="22" height="28" fill="rgba(255,220,80,0.15)" rx="1"/>
+      <rect x="505" y="160" width="22" height="28" fill="rgba(255,220,80,0.5)" rx="1"/>
+      <rect x="535" y="160" width="22" height="28" fill="rgba(255,220,80,0.35)" rx="1"/>
+      <rect x="565" y="160" width="22" height="28" fill="rgba(135,206,235,0.12)" rx="1"/>
+      <rect x="617" y="160" width="22" height="28" fill="rgba(255,220,80,0.4)" rx="1"/>
+
+      <!-- Row 4 -->
+      <rect x="415" y="200" width="22" height="28" fill="rgba(255,220,80,0.45)" rx="1"/>
+      <rect x="445" y="200" width="22" height="28" fill="rgba(255,220,80,0.3)" rx="1"/>
+      <rect x="475" y="200" width="22" height="28" fill="rgba(135,206,235,0.18)" rx="1"/>
+      <rect x="505" y="200" width="22" height="28" fill="rgba(255,220,80,0.2)" rx="1"/>
+      <rect x="535" y="200" width="22" height="28" fill="rgba(255,220,80,0.5)" rx="1"/>
+      <rect x="565" y="200" width="22" height="28" fill="rgba(255,220,80,0.35)" rx="1"/>
+      <rect x="617" y="200" width="22" height="28" fill="rgba(255,220,80,0.1)" rx="1"/>
+
+      <!-- Row 5 -->
+      <rect x="415" y="240" width="22" height="28" fill="rgba(255,220,80,0.3)" rx="1"/>
+      <rect x="445" y="240" width="22" height="28" fill="rgba(135,206,235,0.15)" rx="1"/>
+      <rect x="475" y="240" width="22" height="28" fill="rgba(255,220,80,0.45)" rx="1"/>
+      <rect x="505" y="240" width="22" height="28" fill="rgba(255,220,80,0.4)" rx="1"/>
+      <rect x="535" y="240" width="22" height="28" fill="rgba(255,220,80,0.2)" rx="1"/>
+      <rect x="565" y="240" width="22" height="28" fill="rgba(255,220,80,0.5)" rx="1"/>
+      <rect x="617" y="240" width="22" height="28" fill="rgba(255,220,80,0.35)" rx="1"/>
+
+      <!-- Row 6 -->
+      <rect x="415" y="280" width="22" height="28" fill="rgba(135,206,235,0.18)" rx="1"/>
+      <rect x="445" y="280" width="22" height="28" fill="rgba(255,220,80,0.5)" rx="1"/>
+      <rect x="475" y="280" width="22" height="28" fill="rgba(255,220,80,0.3)" rx="1"/>
+      <rect x="505" y="280" width="22" height="28" fill="rgba(255,220,80,0.15)" rx="1"/>
+      <rect x="535" y="280" width="22" height="28" fill="rgba(255,220,80,0.45)" rx="1"/>
+      <rect x="565" y="280" width="22" height="28" fill="rgba(135,206,235,0.1)" rx="1"/>
+      <rect x="617" y="280" width="22" height="28" fill="rgba(255,220,80,0.4)" rx="1"/>
+
+      <!-- Row 7 (Ground commercial) -->
+      <rect x="415" y="320" width="22" height="28" fill="rgba(255,220,80,0.4)" rx="1"/>
+      <rect x="445" y="320" width="22" height="28" fill="rgba(255,220,80,0.25)" rx="1"/>
+      <rect x="475" y="320" width="22" height="28" fill="rgba(255,220,80,0.5)" rx="1"/>
+      <rect x="505" y="320" width="22" height="28" fill="rgba(135,206,235,0.2)" rx="1"/>
+      <rect x="535" y="320" width="22" height="28" fill="rgba(255,220,80,0.35)" rx="1"/>
+      <rect x="565" y="320" width="22" height="28" fill="rgba(255,220,80,0.45)" rx="1"/>
+      <rect x="617" y="320" width="22" height="28" fill="rgba(255,220,80,0.2)" rx="1"/>
+
+      <!-- Balconies -->
+      <rect x="408" y="355" width="38" height="4" fill="#1e3a5f"/>
+      <rect x="408" y="355" width="38" height="18" fill="none" stroke="#1e3a5f" stroke-width="1"/>
+      <rect x="454" y="355" width="38" height="4" fill="#1e3a5f"/>
+      <rect x="500" y="355" width="38" height="4" fill="#1e3a5f"/>
+      <rect x="546" y="355" width="38" height="4" fill="#1e3a5f"/>
+      <rect x="593" y="355" width="38" height="4" fill="#1e3a5f"/>
+
+      <!-- Row 8 -->
+      <rect x="415" y="375" width="22" height="28" fill="rgba(255,220,80,0.45)" rx="1"/>
+      <rect x="445" y="375" width="22" height="28" fill="rgba(135,206,235,0.12)" rx="1"/>
+      <rect x="475" y="375" width="22" height="28" fill="rgba(255,220,80,0.3)" rx="1"/>
+      <rect x="505" y="375" width="22" height="28" fill="rgba(255,220,80,0.5)" rx="1"/>
+      <rect x="535" y="375" width="22" height="28" fill="rgba(255,220,80,0.2)" rx="1"/>
+      <rect x="565" y="375" width="22" height="28" fill="rgba(255,220,80,0.4)" rx="1"/>
+      <rect x="617" y="375" width="22" height="28" fill="rgba(255,220,80,0.35)" rx="1"/>
+
+      <!-- Row 9 -->
+      <rect x="415" y="415" width="22" height="28" fill="rgba(255,220,80,0.3)" rx="1"/>
+      <rect x="445" y="415" width="22" height="28" fill="rgba(255,220,80,0.45)" rx="1"/>
+      <rect x="475" y="415" width="22" height="28" fill="rgba(135,206,235,0.15)" rx="1"/>
+      <rect x="505" y="415" width="22" height="28" fill="rgba(255,220,80,0.4)" rx="1"/>
+      <rect x="535" y="415" width="22" height="28" fill="rgba(255,220,80,0.5)" rx="1"/>
+      <rect x="565" y="415" width="22" height="28" fill="rgba(255,220,80,0.25)" rx="1"/>
+      <rect x="617" y="415" width="22" height="28" fill="rgba(255,220,80,0.45)" rx="1"/>
+
+      <!-- Bottom lobby/ground floor -->
+      <rect x="400" y="460" width="260" height="60" fill="#0f1e35"/>
+      <rect x="450" y="468" width="60" height="52" fill="rgba(135,206,235,0.15)"/> <!-- Big glass door -->
+      <rect x="550" y="475" width="30" height="30" fill="rgba(135,206,235,0.1)"/>
+      <rect x="590" y="475" width="30" height="30" fill="rgba(135,206,235,0.1)"/>
+
+      <!-- Top floor under construction (scaffolding) -->
+      <rect x="390" y="50" width="280" height="15" fill="#0d1a2d"/>
+      <!-- Scaffolding -->
+      <line x1="400" y1="520" x2="400" y2="50" stroke="#1e3a5f" stroke-width="3"/>
+      <line x1="660" y1="520" x2="660" y2="50" stroke="#1e3a5f" stroke-width="3"/>
+      <!-- Horizontal scaffolding bars -->
+      <line x1="395" y1="60" x2="665" y2="60" stroke="#d4a853" stroke-width="2" opacity="0.5"/>
+      <line x1="395" y1="115" x2="400" y2="115" stroke="#d4a853" stroke-width="2" opacity="0.4"/>
+      <line x1="660" y1="115" x2="665" y2="115" stroke="#d4a853" stroke-width="2" opacity="0.4"/>
+
+      <!-- CRANE (tall, dramatic) -->
+      <!-- Crane mast -->
+      <rect x="680" y="0" width="12" height="460" fill="#1e3a5f"/>
+      <line x1="680" y1="0" x2="730" y2="460" stroke="#1e3a5f" stroke-width="1" opacity="0.5"/>
+      <line x1="692" y1="0" x2="642" y2="460" stroke="#1e3a5f" stroke-width="1" opacity="0.5"/>
+      <!-- Crane jib (horizontal arm) -->
+      <rect x="560" y="18" width="280" height="10" fill="#2a4a7f"/>
+      <!-- Counter jib -->
+      <rect x="560" y="18" width="80" height="6" fill="#1e3a5f" opacity="0.7"/>
+      <!-- Crane cables -->
+      <line x1="686" y1="18" x2="686" y2="8" stroke="#d4a853" stroke-width="2"/>
+      <line x1="686" y1="18" x2="740" y2="18" stroke="#d4a853" stroke-width="1" opacity="0.7"/>
+      <!-- Hook cable -->
+      <line x1="730" y1="28" x2="730" y2="120" stroke="#d4a853" stroke-width="1.5" opacity="0.8">
+        <animate attributeName="y2" values="120;80;120" dur="4s" repeatCount="indefinite"/>
+      </line>
+      <!-- Hook -->
+      <path d="M725,120 Q730,130 735,120" stroke="#d4a853" stroke-width="2" fill="none" opacity="0.8">
+        <animate attributeName="d" values="M725,120 Q730,130 735,120;M725,80 Q730,90 735,80;M725,120 Q730,130 735,120" dur="4s" repeatCount="indefinite"/>
+      </path>
+      <!-- Crane warning light -->
+      <circle cx="836" cy="14" r="4" fill="#ff3333">
+        <animate attributeName="opacity" values="1;0.2;1" dur="1s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="686" cy="8" r="4" fill="#ff3333">
+        <animate attributeName="opacity" values="0.2;1;0.2" dur="1s" repeatCount="indefinite"/>
+      </circle>
+
+      <!-- RIGHT SIDE BUILDING (shorter) -->
+      <rect x="770" y="220" width="180" height="300" fill="#0f1c30"/>
+      <!-- Windows right building -->
+      <rect x="780" y="235" width="18" height="22" fill="rgba(255,220,80,0.4)" rx="1"/>
+      <rect x="806" y="235" width="18" height="22" fill="rgba(255,220,80,0.2)" rx="1"/>
+      <rect x="832" y="235" width="18" height="22" fill="rgba(255,220,80,0.45)" rx="1"/>
+      <rect x="858" y="235" width="18" height="22" fill="rgba(135,206,235,0.15)" rx="1"/>
+      <rect x="884" y="235" width="18" height="22" fill="rgba(255,220,80,0.35)" rx="1"/>
+      <rect x="910" y="235" width="18" height="22" fill="rgba(255,220,80,0.5)" rx="1"/>
+
+      <rect x="780" y="268" width="18" height="22" fill="rgba(255,220,80,0.25)" rx="1"/>
+      <rect x="806" y="268" width="18" height="22" fill="rgba(255,220,80,0.5)" rx="1"/>
+      <rect x="832" y="268" width="18" height="22" fill="rgba(135,206,235,0.18)" rx="1"/>
+      <rect x="858" y="268" width="18" height="22" fill="rgba(255,220,80,0.35)" rx="1"/>
+      <rect x="884" y="268" width="18" height="22" fill="rgba(255,220,80,0.2)" rx="1"/>
+      <rect x="910" y="268" width="18" height="22" fill="rgba(255,220,80,0.45)" rx="1"/>
+
+      <rect x="780" y="300" width="18" height="22" fill="rgba(255,220,80,0.45)" rx="1"/>
+      <rect x="806" y="300" width="18" height="22" fill="rgba(255,220,80,0.15)" rx="1"/>
+      <rect x="832" y="300" width="18" height="22" fill="rgba(255,220,80,0.4)" rx="1"/>
+      <rect x="858" y="300" width="18" height="22" fill="rgba(255,220,80,0.3)" rx="1"/>
+      <rect x="884" y="300" width="18" height="22" fill="rgba(255,220,80,0.5)" rx="1"/>
+      <rect x="910" y="300" width="18" height="22" fill="rgba(135,206,235,0.12)" rx="1"/>
+
+      <rect x="780" y="332" width="18" height="22" fill="rgba(255,220,80,0.3)" rx="1"/>
+      <rect x="806" y="332" width="18" height="22" fill="rgba(255,220,80,0.45)" rx="1"/>
+      <rect x="832" y="332" width="18" height="22" fill="rgba(255,220,80,0.2)" rx="1"/>
+      <rect x="858" y="332" width="18" height="22" fill="rgba(135,206,235,0.15)" rx="1"/>
+      <rect x="884" y="332" width="18" height="22" fill="rgba(255,220,80,0.4)" rx="1"/>
+      <rect x="910" y="332" width="18" height="22" fill="rgba(255,220,80,0.35)" rx="1"/>
+
+      <rect x="780" y="364" width="18" height="22" fill="rgba(255,220,80,0.5)" rx="1"/>
+      <rect x="806" y="364" width="18" height="22" fill="rgba(255,220,80,0.2)" rx="1"/>
+      <rect x="832" y="364" width="18" height="22" fill="rgba(255,220,80,0.45)" rx="1"/>
+      <rect x="858" y="364" width="18" height="22" fill="rgba(255,220,80,0.3)" rx="1"/>
+      <rect x="884" y="364" width="18" height="22" fill="rgba(255,220,80,0.15)" rx="1"/>
+      <rect x="910" y="364" width="18" height="22" fill="rgba(135,206,235,0.2)" rx="1"/>
+
+      <!-- FAR RIGHT SMALL BLDG -->
+      <rect x="1000" y="300" width="120" height="220" fill="#0a1625"/>
+      <rect x="1010" y="315" width="14" height="18" fill="rgba(255,220,80,0.35)" rx="1"/>
+      <rect x="1032" y="315" width="14" height="18" fill="rgba(255,220,80,0.2)" rx="1"/>
+      <rect x="1054" y="315" width="14" height="18" fill="rgba(255,220,80,0.45)" rx="1"/>
+      <rect x="1076" y="315" width="14" height="18" fill="rgba(135,206,235,0.15)" rx="1"/>
+      <rect x="1098" y="315" width="14" height="18" fill="rgba(255,220,80,0.3)" rx="1"/>
+
+      <rect x="1010" y="344" width="14" height="18" fill="rgba(255,220,80,0.4)" rx="1"/>
+      <rect x="1032" y="344" width="14" height="18" fill="rgba(255,220,80,0.25)" rx="1"/>
+      <rect x="1054" y="344" width="14" height="18" fill="rgba(135,206,235,0.12)" rx="1"/>
+      <rect x="1076" y="344" width="14" height="18" fill="rgba(255,220,80,0.5)" rx="1"/>
+      <rect x="1098" y="344" width="14" height="18" fill="rgba(255,220,80,0.2)" rx="1"/>
+
+      <rect x="1010" y="373" width="14" height="18" fill="rgba(255,220,80,0.35)" rx="1"/>
+      <rect x="1032" y="373" width="14" height="18" fill="rgba(255,220,80,0.45)" rx="1"/>
+      <rect x="1054" y="373" width="14" height="18" fill="rgba(255,220,80,0.15)" rx="1"/>
+      <rect x="1076" y="373" width="14" height="18" fill="rgba(255,220,80,0.4)" rx="1"/>
+      <rect x="1098" y="373" width="14" height="18" fill="rgba(135,206,235,0.18)" rx="1"/>
+
+      <!-- FAR LEFT TOWER 2 -->
+      <rect x="200" y="200" width="140" height="320" fill="#111f35"/>
+      <rect x="215" y="215" width="16" height="20" fill="rgba(255,220,80,0.4)" rx="1"/>
+      <rect x="240" y="215" width="16" height="20" fill="rgba(255,220,80,0.25)" rx="1"/>
+      <rect x="265" y="215" width="16" height="20" fill="rgba(135,206,235,0.15)" rx="1"/>
+      <rect x="290" y="215" width="16" height="20" fill="rgba(255,220,80,0.45)" rx="1"/>
+      <rect x="215" y="246" width="16" height="20" fill="rgba(255,220,80,0.3)" rx="1"/>
+      <rect x="240" y="246" width="16" height="20" fill="rgba(255,220,80,0.5)" rx="1"/>
+      <rect x="265" y="246" width="16" height="20" fill="rgba(255,220,80,0.2)" rx="1"/>
+      <rect x="290" y="246" width="16" height="20" fill="rgba(135,206,235,0.12)" rx="1"/>
+      <rect x="215" y="277" width="16" height="20" fill="rgba(255,220,80,0.45)" rx="1"/>
+      <rect x="240" y="277" width="16" height="20" fill="rgba(255,220,80,0.15)" rx="1"/>
+      <rect x="265" y="277" width="16" height="20" fill="rgba(255,220,80,0.4)" rx="1"/>
+      <rect x="290" y="277" width="16" height="20" fill="rgba(255,220,80,0.35)" rx="1"/>
+      <rect x="215" y="308" width="16" height="20" fill="rgba(135,206,235,0.18)" rx="1"/>
+      <rect x="240" y="308" width="16" height="20" fill="rgba(255,220,80,0.5)" rx="1"/>
+      <rect x="265" y="308" width="16" height="20" fill="rgba(255,220,80,0.3)" rx="1"/>
+      <rect x="290" y="308" width="16" height="20" fill="rgba(255,220,80,0.45)" rx="1"/>
+      <rect x="215" y="339" width="16" height="20" fill="rgba(255,220,80,0.2)" rx="1"/>
+      <rect x="240" y="339" width="16" height="20" fill="rgba(255,220,80,0.4)" rx="1"/>
+      <rect x="265" y="339" width="16" height="20" fill="rgba(255,220,80,0.5)" rx="1"/>
+      <rect x="290" y="339" width="16" height="20" fill="rgba(135,206,235,0.1)" rx="1"/>
+
+      <!-- Streetlights -->
+      <line x1="350" y1="460" x2="350" y2="520" stroke="#1a2e4a" stroke-width="3"/>
+      <circle cx="350" cy="462" r="6" fill="#fffde7" opacity="0.8">
+        <animate attributeName="opacity" values="0.6;1;0.6" dur="3s" repeatCount="indefinite"/>
+      </circle>
+      <line x1="750" y1="460" x2="750" y2="520" stroke="#1a2e4a" stroke-width="3"/>
+      <circle cx="750" cy="462" r="6" fill="#fffde7" opacity="0.7">
+        <animate attributeName="opacity" values="0.8;0.5;0.8" dur="2.5s" repeatCount="indefinite"/>
+      </circle>
+      <line x1="1150" y1="460" x2="1150" y2="520" stroke="#1a2e4a" stroke-width="3"/>
+      <circle cx="1150" cy="462" r="6" fill="#fffde7" opacity="0.9">
+        <animate attributeName="opacity" values="0.5;1;0.5" dur="4s" repeatCount="indefinite"/>
+      </circle>
+
+      <!-- Ground/road layer -->
+      <rect x="0" y="510" width="1400" height="10" fill="#0a0f18"/>
+    </svg>
+  </div>
+
+  <!-- Ground strip -->
+  <div class="ground">
+    <div class="road">
+      <div class="road-line" style="width:80px;animation-delay:0s;"></div>
+      <div class="road-line" style="width:80px;animation-delay:-0.8s;"></div>
+      <div class="road-line" style="width:80px;animation-delay:-1.6s;"></div>
+    </div>
+  </div>
+
+  <!-- Hero Content -->
+  <div class="hero-content">
+    <div class="hero-badge">🏗️ Project Manager · Water Infrastructure Specialist</div>
+    <h1 class="hero-name">
+      Syam<span>Pampana</span>
+    </h1>
+    <p class="hero-title">Delivering Water Infrastructure · Across India</p>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">12+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Tri-District DWS Projects</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">₹200Cr+</div>
+        <div class="stat-label">Project Value Delivered</div>
+      </div>
+    </div>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- CONSTRUCTION TAPE -->
+<div class="tape-divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-wrap">
+    <div class="about-img-wrap">
+      <div class="about-img-frame">
+        <div class="about-corner tl"></div>
+        <div class="about-corner tr"></div>
+        <div class="about-corner bl"></div>
+        <div class="about-corner br"></div>
+        🏛️
+        <div style="position:absolute;bottom:20px;text-align:center;font-family:'Barlow Condensed',sans-serif;font-size:0.8rem;letter-spacing:0.1em;color:rgba(212,168,83,0.6);text-transform:uppercase;">
+          Syam Pampana<br>Project Manager · MEIL
+        </div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-num">B.Tech</div>
+        <div class="about-card-text">Civil Engineering · 2013</div>
+      </div>
+    </div>
+
+    <div class="about-text">
+      <div class="section-label">About Me</div>
+      <h2 class="section-title">Crafting <em>Water Infrastructure</em> That Serves Millions</h2>
+      <div class="section-divider"></div>
+
+      <p>I am Syam Pampana, a results-driven Project Manager with over 12 years of hands-on experience in the construction of water infrastructure projects across India. Currently leading the Drinking Water Supply (DWS) project for the Tri-Districts of East Godavari, Andhra Pradesh at Megha Engineering and Infrastructures Ltd (MEIL).</p>
+      <p>I am responsible for the end-to-end planning, execution, and profitability of multiple projects while ensuring excellent safety and quality standards. I liaise with clients, vendors, and stakeholders, manage resources, control costs, and mitigate risks. I also create detailed work plans, schedules, and reports, and review the quality of work completed with the project team on a regular basis.</p>
+      <p>Having delivered projects across different geographies — Andhra Pradesh, Odisha, Karnataka — with diverse clients and site conditions, I bring valuable cross-regional experience and deep technical knowledge in civil engineering and technology solutions.</p>
+
+      <div class="about-info-grid">
+        <div class="info-item">
+          <div class="info-label">Location</div>
+          <div class="info-value">Kakinada, Andhra Pradesh</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Specialization</div>
+          <div class="info-value">Water Infrastructure & DWS</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">LinkedIn</div>
+          <div class="info-value"><a href="https://www.linkedin.com/in/syam-pampana-b754a979/" target="_blank" style="color:var(--gold);text-decoration:none;">syam-pampana</a></div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Current Company</div>
+          <div class="info-value" style="color:#4ade80;">MEIL · Active</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<div class="skills-bg">
+  <div class="skills-inner">
+    <div class="section-label">Expertise</div>
+    <h2 class="section-title">Core <em>Skills</em> & Competencies</h2>
+    <div class="section-divider"></div>
+
+      <div class="skills-grid" id="skillsGrid">
+      <div class="skill-card">
+        <div class="skill-icon">📋</div>
+        <div class="skill-name">Project Management</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" data-width="95"></div></div>
+        <div class="skill-pct">95%</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🏗️</div>
+        <div class="skill-name">Construction Management</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" data-width="93"></div></div>
+        <div class="skill-pct">93%</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">💧</div>
+        <div class="skill-name">Water Supply Projects (DWS)</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" data-width="95"></div></div>
+        <div class="skill-pct">95%</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">⚙️</div>
+        <div class="skill-name">End-to-End Project Delivery</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" data-width="92"></div></div>
+        <div class="skill-pct">92%</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">💰</div>
+        <div class="skill-name">Cost Control & Budgeting</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" data-width="88"></div></div>
+        <div class="skill-pct">88%</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🛡️</div>
+        <div class="skill-name">Safety & Quality Standards</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" data-width="91"></div></div>
+        <div class="skill-pct">91%</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🤝</div>
+        <div class="skill-name">Stakeholder Management</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" data-width="89"></div></div>
+        <div class="skill-pct">89%</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">💡</div>
+        <div class="skill-name">Technology & Innovation</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" data-width="84"></div></div>
+        <div class="skill-pct">84%</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Portfolio</div>
+  <h2 class="section-title">Featured <em>Projects</em></h2>
+  <div class="section-divider"></div>
+
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-img" style="background: linear-gradient(135deg, #0d2035, #1a3a5c);">
+        💧
+        <span class="project-tag">DWS · MEIL</span>
+      </div>
+      <div class="project-body">
+        <h3 class="project-title">Tri-District Drinking Water Supply Project</h3>
+        <p class="project-desc">Currently managing the DWS project spanning three districts of East Godavari, Andhra Pradesh under MEIL. Responsible for end-to-end planning, execution, resource management, cost control, and stakeholder coordination across a multi-crore infrastructure rollout.</p>
+        <div class="project-meta">
+          <span>📍 East Godavari, AP</span>
+          <span>🏢 MEIL</span>
+          <span>📅 2021 – Present</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-img" style="background: linear-gradient(135deg, #1a2e10, #0d1e08);">
+        🏗️
+        <span class="project-tag">Infrastructure · L&T</span>
+      </div>
+      <div class="project-body">
+        <h3 class="project-title">Large-Scale Infrastructure Works – Odisha</h3>
+        <p class="project-desc">Served as Senior Engineer at Larsen & Toubro in Jajpur, Odisha for 4 years. Led on-site construction execution, team coordination, quality assurance, subcontractor management, and progress reporting for major civil works.</p>
+        <div class="project-meta">
+          <span>📍 Jajpur, Odisha</span>
+          <span>🏢 Larsen & Toubro</span>
+          <span>📅 2017 – 2021</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-img" style="background: linear-gradient(135deg, #2a1a10, #1a0d05);">
+        🔩
+        <span class="project-tag">SMX · ABHIRAM INFRA</span>
+      </div>
+      <div class="project-body">
+        <h3 class="project-title">Civil Engineering – Abhiram Infra Projects</h3>
+        <p class="project-desc">Worked as Engineer (SMX) at Abhiram Infra Projects Pvt. Ltd. in Pithapuram, Andhra Pradesh. Oversaw civil construction activities, site supervision, material management, and implementation of engineering drawings for infrastructure projects.</p>
+        <div class="project-meta">
+          <span>📍 Pithapuram, AP</span>
+          <span>🏢 Abhiram Infra</span>
+          <span>📅 2015 – 2017</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-img" style="background: linear-gradient(135deg, #1a1a35, #0d0d25);">
+        ⚡
+        <span class="project-tag">Power · Powermech</span>
+      </div>
+      <div class="project-body">
+        <h3 class="project-title">Power Plant Civil Works – Raichur</h3>
+        <p class="project-desc">Worked as Civil Engineer at Powermech Projects Ltd. in Raichur, Karnataka. Handled civil construction, coordination with mechanical and electrical teams, safety compliance, and timely execution of power plant infrastructure components.</p>
+        <div class="project-meta">
+          <span>📍 Raichur, Karnataka</span>
+          <span>🏢 Powermech Projects</span>
+          <span>📅 2013 – 2015</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-img" style="background: linear-gradient(135deg, #1a2820, #0d1a10);">
+        📊
+        <span class="project-tag">Core Competency</span>
+      </div>
+      <div class="project-body">
+        <h3 class="project-title">Multi-Project Planning & Risk Management</h3>
+        <p class="project-desc">Across all roles, consistently developed detailed work plans, schedules, and reports. Identified and mitigated project risks, controlled costs, and delivered complex projects on time and within budget across diverse geographies in India.</p>
+        <div class="project-meta">
+          <span>📍 Pan-India</span>
+          <span>📋 12+ Years</span>
+          <span>📅 2013 – Present</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-img" style="background: linear-gradient(135deg, #2a1a2a, #1a0d1a);">
+        🎓
+        <span class="project-tag">Education</span>
+      </div>
+      <div class="project-body">
+        <h3 class="project-title">B.Tech Civil Engineering – Aditya University</h3>
+        <p class="project-desc">Completed Bachelor of Technology in Civil Engineering from Aditya Engineering College (Aditya University), graduating in April 2013. Built a strong foundation in structural analysis, hydraulics, construction technology, and engineering management.</p>
+        <div class="project-meta">
+          <span>📍 Andhra Pradesh</span>
+          <span>🎓 B.Tech Civil</span>
+          <span>📅 2009 – 2013</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TAPE DIVIDER -->
+<div class="tape-divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Career</div>
+  <h2 class="section-title">Work <em>Experience</em></h2>
+  <div class="section-divider"></div>
+
+    <div class="timeline" id="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">Aug 2021 — Present · 4 yrs 8 mos</div>
+      <div class="timeline-role">Project Manager</div>
+      <div class="timeline-company">Megha Engineering and Infrastructures Ltd (MEIL) · Kakinada, AP</div>
+      <div class="timeline-desc">Leading the Drinking Water Supply (DWS) project for the Tri-Districts of East Godavari, Andhra Pradesh. Responsible for end-to-end planning, execution, and profitability of multiple projects. Managing resources, controlling costs, mitigating risks, and liaising with clients, vendors, and government stakeholders. Creating detailed work plans, schedules, and reports while maintaining excellent safety and quality standards across all sites.</div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">Sep 2017 — Aug 2021 · 4 yrs</div>
+      <div class="timeline-role">Senior Engineer</div>
+      <div class="timeline-company">Larsen & Toubro · Jajpur, Odisha</div>
+      <div class="timeline-desc">Worked as Senior Engineer on large-scale infrastructure construction projects at L&T's Jajpur, Odisha site. Led on-site teams, managed subcontractors, ensured quality compliance, coordinated with design teams, reviewed progress reports, and ensured timely delivery of milestones in a demanding industrial environment.</div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">Apr 2015 — Aug 2017 · 2 yrs 5 mos</div>
+      <div class="timeline-role">Engineer – SMX</div>
+      <div class="timeline-company">Abhiram Infra Projects Pvt. Ltd. · Pithapuram, Andhra Pradesh</div>
+      <div class="timeline-desc">Handled civil engineering and construction management responsibilities for infrastructure projects in Andhra Pradesh. Oversaw site operations, material procurement, drawing implementation, and workforce coordination to ensure efficient and timely project execution.</div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">Jul 2013 — Mar 2015 · 1 yr 9 mos</div>
+      <div class="timeline-role">Engineer</div>
+      <div class="timeline-company">Powermech Projects Ltd. · Raichur, Karnataka</div>
+      <div class="timeline-desc">Started career as a Civil Engineer at Powermech Projects Ltd., working on power plant civil infrastructure in Raichur, Karnataka. Gained hands-on experience in construction execution, inter-disciplinary coordination, safety compliance, and quality monitoring in a high-performance project environment.</div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">Oct 2009 — Apr 2013</div>
+      <div class="timeline-role">Bachelor of Technology – Civil Engineering</div>
+      <div class="timeline-company">Aditya Engineering College (Aditya University) · Andhra Pradesh</div>
+      <div class="timeline-desc">Completed B.Tech in Civil Engineering with strong fundamentals in structural analysis, hydraulics, construction technology, soil mechanics, and transportation engineering. The degree laid the academic foundation for a career in large-scale infrastructure project management.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="max-width:none;padding:100px 40px;background:linear-gradient(180deg,#111927 0%,#070d17 100%);">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="section-label">Contact</div>
+    <h2 class="section-title">Let's Build <em>Together</em></h2>
+    <div class="section-divider"></div>
+
+    <div class="contact-wrap">
+      <div class="contact-info">
+        <p>Have a project in mind or looking for an experienced Project Manager to lead your next infrastructure venture? I'm always open to discussing new opportunities, consulting work, or large-scale water and civil infrastructure projects across India.</p>
+
+        <div class="contact-links">
+          <a href="https://www.linkedin.com/in/syam-pampana-b754a979/" target="_blank" class="contact-link">
+            <span class="contact-link-icon">💼</span>
+            <span>linkedin.com/in/syam-pampana-b754a979</span>
+          </a>
+          <a href="mailto:syamcivil28@gmail.com" class="contact-link">
+            <span class="contact-link-icon">✉️</span>
+            <span>syamcivil28@gmail.com</span>
+          </a>
+          <a href="tel:+919542011063" class="contact-link">
+            <span class="contact-link-icon">📞</span>
+            <span>+91 95420 11063</span>
+          </a>
+          <a href="#" class="contact-link">
+            <span class="contact-link-icon">📍</span>
+            <span>Kakinada, Andhra Pradesh, India</span>
+          </a>
+        </div>
+      </div>
+
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Syam Pampana</div>
+  <p style="margin-bottom:8px;font-family:'Barlow Condensed',sans-serif;letter-spacing:0.15em;color:rgba(212,168,83,0.6);font-size:0.75rem;text-transform:uppercase;">Project Manager · Water Infrastructure · Kakinada, AP</p>
+  <p>© 2026 Syam Pampana. Crafted with ❤️ and concrete.</p>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // Stars
+  const starsContainer = document.getElementById('stars');
+  for (let i = 0; i < 80; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    const size = Math.random() * 2 + 0.5;
+    star.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}%;
+      top:${Math.random()*100}%;
+      animation-delay:${Math.random()*3}s;
+      animation-duration:${2+Math.random()*3}s;
+    `;
+    starsContainer.appendChild(star);
+  }
+
+  // Navbar scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Hamburger
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+  });
+  function closeMobile() {
+    mobileMenu.classList.remove('open');
+  }
+
+  // Skill bar animation on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.skill-bar').forEach(bar => {
+          bar.style.width = bar.dataset.width + '%';
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+
+  const skillsGrid = document.getElementById('skillsGrid');
+  if (skillsGrid) observer.observe(skillsGrid);
+
+  // Timeline animation
+  const timelineObs 
